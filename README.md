@@ -49,7 +49,7 @@ inscrições, com controle de vagas e prazos de inscrição.
 
 ## Vídeo de demonstração
 
-**[Assistir ao vídeo de demonstração](COLE_AQUI_O_LINK_DO_VIDEO)**
+**[Assistir ao vídeo de demonstração](https://youtu.be/35IZBgUXNQ8)**
 
 ## Como executar
 
