@@ -8,12 +8,13 @@
 2. [Requisitos atendidos](#requisitos-atendidos)
 3. [Vídeo de demonstração](#vídeo-de-demonstração)
 4. [Como executar](#como-executar)
-5. [Prints](#prints)
-6. [Tecnologias](#tecnologias)
-7. [Arquitetura e estrutura](#arquitetura-e-estrutura)
-8. [Diagrama do banco de dados](#diagrama-do-banco-de-dados)
-9. [Endpoints](#endpoints)
-10. [Regras de negócio](#regras-de-negócio)
+5. [Testes](#testes)
+6. [Prints](#prints)
+7. [Tecnologias](#tecnologias)
+8. [Arquitetura e estrutura](#arquitetura-e-estrutura)
+9. [Diagrama do banco de dados](#diagrama-do-banco-de-dados)
+10. [Endpoints](#endpoints)
+11. [Regras de negócio](#regras-de-negócio)
 
 ## Sobre o projeto
 
@@ -108,6 +109,23 @@ da configuração de execução.
 | Interface web | http://localhost:8080/ |
 | Swagger UI | http://localhost:8080/swagger-ui/index.html |
 
+## Testes
+
+O teste [`InscricaoConcorrenciaTest`](src/test/java/com/faculdade/eventos/service/InscricaoConcorrenciaTest.java) comprova a proteção contra inscrições simultâneas: dispara várias inscrições para o mesmo evento no mesmo instante e confere que só passam tantas quantas forem as vagas, sem nenhum outro erro.
+
+| Cenário | Capacidade | Inscrições simultâneas | Esperado |
+|---|---|---|---|
+| Última vaga | 1 | 20 | 1 confirmada e 19 recusadas por falta de vaga |
+| Várias vagas | 5 | 30 | 5 confirmadas e 25 recusadas por falta de vaga |
+
+Os testes usam um PostgreSQL real embutido ([zonky embedded-postgres](https://github.com/zonkyio/embedded-postgres)), com as mesmas migrações do Flyway. Não é preciso ter Docker nem o PostgreSQL local rodando:
+
+```powershell
+.\mvnw test
+```
+
+No Linux/macOS: `./mvnw test`.
+
 ## Prints
 
 ### Detalhes do evento
@@ -149,6 +167,7 @@ agenda-campus/
 ├── pom.xml, mvnw, mvnw.cmd
 ├── docs/imagens/             prints usados neste README
 └── src/
+    ├── test/                 teste de inscrições simultâneas
     └── main/
         ├── java/com/faculdade/eventos/
         │   ├── controller/   endpoints REST, sempre com ResponseEntity
